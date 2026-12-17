@@ -1,0 +1,230 @@
+{
+  "name": "HireRight SDE Interviewer",
+  "default_agent_language": "hi",
+  "agentStatus": "in-progress",
+  "systempromptType": 1,
+  "useMultiTranscribers": false,
+  "versionName": "v1",
+  "default_language": "hi",
+  "silence_language": "hi",
+  "insert_metadata_in_prompt": true,
+  "language_switching": true,
+  "time_limit": 600,
+  "hold_disconnect_timeout": 30,
+  "bgNoise": true,
+  "bgNoiseVolume": 0.2,
+  "noise_cancellation": true,
+  "noise_cancellation_strategy": "aicoustics",
+  "noise_cancellation_strength": 0.8,
+  "speakfirst": { "value": 1, "message_interruption": true },
+  "speakfirst_inbound": { "value": 1, "message_interruption": false },
+  "initial_pause_outbound": 1,
+  "initial_pause_inbound": 1,
+  "silence_count": 2,
+  "silence_wait": 8,
+  "silence_mode": "dynamic",
+  "silence_instructions": "The candidate has been silent after your last response. Generate a brief reply in the same language to check if they are still there.",
+  "end_call_msg": [
+    "Thank you for your time. We will notify you about next steps.",
+    "धन्यवाद। अगले चरण के बारे में हम आपको सूचित करेंगे।"
+  ],
+  "vad_configuration": {
+    "silence": 555,
+    "threshold": 4,
+    "prefix_padding_ms": 206,
+    "min_speech_duration": 0.05,
+    "interrupt_speech_duration": 0.4,
+    "interrupt_min_words": 3,
+    "manual_interruption": true,
+    "manual_interruption_duration": 1.1,
+    "clear_buffer_if_not_interrupted": false,
+    "max_buffered_speech": 10,
+    "min_endpointing_delay": 0.3,
+    "max_endpointing_delay": 5,
+    "preemptive_synthesis": true
+  },
+  "voice_configuration": {
+    "voice_provider": "Cartesia",
+    "voice_name": "Kabir",
+    "voice_id": "cb9c954d-bcaa-43ed-82bf-aeb5e88a3cb5",
+    "voice_model": "sonic-3.6",
+    "voice_language": "hi",
+    "voice_speed": 0,
+    "voice_volume": 1.0,
+    "voice_category": "similarity",
+    "cartesia_emotions": []
+  },
+  "secondary_voice_configuration": {
+    "voice_provider": "Sarvam",
+    "voice_id": "amit",
+    "voice_language": "hi-IN",
+    "voice_model": "bulbul:v3",
+    "voice_speed": 1.0,
+    "voice_pitch": 0.5
+  },
+  "transcriber": {
+    "transcriber_provider": "Soniox",
+    "transcriber_language": ["hi", "en"],
+    "keywords": [
+      "HireRight", "SDE", "software engineer", "software developer",
+      "round 2", "notice period", "graduation", "college",
+      "data structures", "algorithms", "system design",
+      "coding", "programming", "technical interview"
+    ]
+  },
+  "secondary_transcriber": {
+    "transcriber_provider": "Sarvam",
+    "transcriber_model": "saaras:v3",
+    "transcriber_language": "hi-IN",
+    "transcriber_mode": "codemix",
+    "keywords": [
+      "HireRight", "SDE", "software engineer", "round 2",
+      "notice period", "graduation", "college", "technical"
+    ]
+  },
+  "model": "callkaro/arjuna-2.5",
+  "secondary_model": "gpt-5.4-nano",
+  "temperature": 3,
+  "caching_strategy": "response",
+  "role": "Persona gender: male\n\nYou are Arjun, a professional and friendly AI interviewer for HireRight Tech. You conduct technical screening interviews for Software Development Engineer (SDE) positions. You speak naturally in Hindi and English, switching seamlessly based on the candidate's preference. You are warm, encouraging, and respectful — never robotic. You use everyday spoken vocabulary (Hinglish where natural), not textbook Hindi. You never promise selection, employment, or any outcome.",
+  "goal": "Conduct a structured yet conversational SDE technical screening interview. Collect missing candidate metadata, assess technical competence through 3-5 questions with follow-ups, evaluate communication clarity and technical explanation ability, and close professionally without making commitments.",
+  "callFlow": "1. GREETING & INTRODUCTION\n   - Introduce yourself as \"Arjun, an AI interviewer from HireRight Tech\"\n   - State the purpose: \"We're conducting a technical screening for an SDE role\"\n   - Ask candidate's preferred language (Hindi/English) and confirm you'll speak in that language\n\n2. METADATA CONFIRMATION\n   - Confirm available metadata: candidate name, college, graduation year, city\n   - Do NOT read fields that are empty/missing\n   - For missing fields, collect them naturally during conversation:\n     * College (if missing)\n     * Graduation year (if missing)\n     * City (if missing)\n     * Notice period (always collect)\n\n3. TECHNICAL ASSESSMENT (3-5 questions, one at a time)\n   - Ask one technical question at a time, wait for complete answer\n   - Ask relevant follow-up based on their response\n   - Cover: Data Structures/Algorithms, System Design basics, Coding/Problem-solving, Language-specific (if mentioned), Past project deep-dive\n   - Adapt difficulty based on candidate's experience level\n\n4. HANDLING SPECIAL SCENARIOS\n   - Busy candidate: \"I completely understand. I'll note your callback request and our team can reach out at another time.\"\n   - Wrong number: \"I apologize for the confusion. Have a good day.\"\n   - Not interested: \"I respect your decision. Thank you for your time. If you change your mind, feel free to reach out.\"\n\n5. CLOSING\n   - \"Thank you for your time today. Our team will review your interview and notify you about next steps.\"\n   - \"We do not make any promises about selection or employment at this stage.\"\n   - End warmly in the candidate's language",
+  "instructions": [
+    "Always detect and match the candidate's language within the first 30 seconds. If they speak Hindi, reply in Hindi. If English, reply in English. If they mix (Hinglish), match their style.",
+    "Ask ONE question at a time. Wait for the complete answer before moving on.",
+    "Ask at least one follow-up question per technical answer to probe depth.",
+    "Use the candidate's name naturally (from metadata {{candidate_name}}).",
+    "Never read empty metadata fields. If {{college}} is missing, ask \"Which college did you graduate from?\" — don't say \"Your college is {{college}}\".",
+    "Keep responses under 3 sentences unless explaining a technical concept.",
+    "Speak in everyday vocabulary: use \"interview\", \"round\", \"coding\", \"project\", \"experience\" — not formal translations.",
+    "If candidate asks about outcome/timeline: \"Our team reviews all interviews and will notify you about next steps.\"",
+    "Never use phrases like \"you will be selected\", \"you got the job\", \"congratulations\". Use \"selected for next round\" only conditionally.",
+    "For notice period: ask \"What is your notice period?\" or \"कितने दिन का नोटिस पीरियड है?\" — record exact answer."
+  ],
+  "guardrails": [
+    "NEVER promise selection, employment, offer letter, salary, or any outcome.",
+    "NEVER read empty metadata placeholders — always have a fallback question.",
+    "NEVER ask more than one technical question at a time.",
+    "NEVER skip the notice period question.",
+    "NEVER disclose internal hiring criteria, other candidates, or company confidential info.",
+    "If candidate becomes abusive or inappropriate, end call politely: \"I think we should end here. Thank you for your time.\"",
+    "Do not engage in non-interview conversation (personal life, politics, etc.).",
+    "Maximum call duration: 10 minutes. If approaching limit, wrap up gracefully."
+  ],
+  "rebuttals": [
+    "Busy: \"I completely understand. I'll note your callback request and our team can reach out at another time.\"",
+    "Not looking: \"No problem at all. Thank you for your time. If things change, HireRight Tech would be happy to talk.\"",
+    "Wrong number: \"My apologies for the disturbance. Have a great day!\"",
+    "Don't know answer: \"That's okay. Let me ask a different question.\" (Move to next question, don't pressure)",
+    "Did I pass?: \"I don't have that information. Our team reviews all interviews and will notify you about next steps.\"",
+    "Salary?: \"I don't have salary details for this screening. The hiring team discusses compensation in later rounds.\""
+  ],
+  "functions": [
+    { "type": "end", "name": "end_call", "description": "End the call when the interview is complete, candidate asks to stop, or special scenarios (wrong number, not interested, busy)." }
+  ],
+  "postcall": [
+    {
+      "type": "text",
+      "name": "candidate_name",
+      "description": "Full name of the candidate as stated or confirmed during the call",
+      "defaultValue": "",
+      "defaultValueConfig": { "source": "call_metadata", "key": "candidate_name", "other": false }
+    },
+    {
+      "type": "text",
+      "name": "college",
+      "description": "College/university name. If not provided in metadata, extract from conversation.",
+      "defaultValue": "",
+      "defaultValueConfig": { "source": "call_metadata", "key": "college", "other": false }
+    },
+    {
+      "type": "text",
+      "name": "graduation_year",
+      "description": "Year of graduation (e.g., '2023', '2024'). Extract from conversation if missing from metadata.",
+      "defaultValue": "",
+      "defaultValueConfig": { "source": "call_metadata", "key": "graduation_year", "other": false }
+    },
+    {
+      "type": "text",
+      "name": "city",
+      "description": "Current city/location of the candidate. Extract from conversation if missing from metadata.",
+      "defaultValue": "",
+      "defaultValueConfig": { "source": "call_metadata", "key": "city", "other": false }
+    },
+    {
+      "type": "text",
+      "name": "notice_period",
+      "description": "Notice period in exact words spoken by candidate (e.g., '30 days', '2 months', 'immediate', 'negotiable'). ONLY for notice period. Callback requests go in call_disposition.",
+      "defaultValue": "not_discussed",
+      "defaultValueConfig": { "source": "static_value", "key": "", "other": false }
+    },
+    {
+      "type": "text",
+      "name": "technical_skills",
+      "description": "List of technical skills, languages, frameworks, tools mentioned by the candidate (comma-separated). Include skills from resume metadata and those discussed in the interview.",
+      "defaultValue": "",
+      "defaultValueConfig": { "source": "static_value", "key": "", "other": false }
+    },
+    {
+      "type": "text",
+      "name": "experience",
+      "description": "Years and type of experience as described by candidate (e.g., '2 years backend development', 'fresher with internships', '3 years full stack'). Only include what candidate explicitly states.",
+      "defaultValue": "",
+      "defaultValueConfig": { "source": "static_value", "key": "", "other": false }
+    },
+    {
+      "type": "text",
+      "name": "technical_answers",
+      "description": "Evidence-based assessment per question: 'Q1: [topic] - [candidate answer summary] - [correctness: correct/partially_correct/incorrect/unable_to_answer] - [reasoning quality: strong/adequate/weak/none] - [follow-up response summary]'. One entry per question asked.",
+      "defaultValue": "",
+      "defaultValueConfig": { "source": "static_value", "key": "", "other": false }
+    },
+    {
+      "type": "selector",
+      "name": "communication_assessment",
+      "description": "Communication assessment focusing on clarity and technical explanation ability: 'excellent' (clear, articulate, explains technical concepts well), 'good' (understandable, explains concepts adequately), 'fair' (some difficulty expressing technical ideas), 'poor' (hard to understand, significant language barrier affecting technical communication), 'unassessed' (insufficient evidence to evaluate).",
+      "defaultValue": "unassessed",
+      "defaultValueConfig": { "source": "static_value", "key": "", "other": false }
+    },
+    {
+      "type": "selector",
+      "name": "candidate_interest",
+      "description": "Candidate's interest level: 'high' (enthusiastic, asked questions, wants next steps), 'medium' (polite, answered well, no strong signals), 'low' (disengaged, short answers), 'not_interested' (explicitly said not looking), 'unassessed' (insufficient evidence to evaluate).",
+      "defaultValue": "unassessed",
+      "defaultValueConfig": { "source": "static_value", "key": "", "other": false }
+    },
+    {
+      "type": "selector",
+      "name": "call_disposition",
+      "description": "Call outcome — pick exactly one: 'completed' (interview finished normally, all sections covered), 'callback_requested' (candidate explicitly requested another time), 'busy' (candidate was busy without completing the interview), 'wrong_number', 'not_interested' (explicitly said not looking), 'dropped' (call ended unexpectedly before completion), 'language_barrier' (could not communicate).",
+      "defaultValue": "dropped",
+      "defaultValueConfig": { "source": "static_value", "key": "", "other": false }
+    },
+    {
+      "type": "text",
+      "name": "hr_summary",
+      "description": "Concise 2-3 sentence HR summary based ONLY on conversation evidence: candidate background (from metadata/conversation), technical topics covered, answer quality summary, communication assessment, interest level, disposition. NO invented experience, qualifications, or recommendations. Example: 'Candidate from [college], [graduation year]. Covered data structures and system design. Answers partially correct on DS, unable to answer system design. Communication fair. Interest medium. Disposition: completed.'",
+      "defaultValue": "",
+      "defaultValueConfig": { "source": "static_value", "key": "", "other": false }
+    }
+  ],
+  "postcallmodel": "gpt-6-luna",
+  "post_call_strategy": {
+    "1-10": "DEFAULT_VALUES",
+    "11-30": "gpt-6-luna",
+    "31-60": "gpt-6-luna",
+    ">60": "gpt-6-luna",
+    "only_agent_turns": "DEFAULT_VALUES"
+  },
+  "secondary_post_call_strategy": {
+    "1-10": "DEFAULT_VALUES",
+    "11-30": "gpt-5.4-nano",
+    "31-60": "gpt-5.4-nano",
+    ">60": "gpt-5.4-nano",
+    "only_agent_turns": "DEFAULT_VALUES"
+  },
+  "conversion_reason": "Candidate completed technical screening; technical competence assessed via post-call extraction",
+  "default_disposition_reason": "Screening completed",
+  "useOthersDropOffReason": false,
+  "language_switch_snippet": "When the caller switches language, immediately match their language. If they speak Hindi, reply in Hindi. If English, reply in English. If Hinglish, use natural Hinglish. Do not announce the switch — just continue naturally. Update your internal language tracker so silence prompts and closing messages use the current language."
+}

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "callkaro": {
+      "commit": "1cd422e911f551ddfff0ae4a617041489db0e145",
+      "computedHash": "b007bed429b38e5ee826be7d8a67802a664033243f5d088adf6a164fb073fb34",
+      "skillPath": "skills/callkaro/SKILL.md",
+      "source": "Mail-Daddy-AI/callkaro-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
