@@ -35,8 +35,8 @@ Explore actual test calls conducted with the configured agent.
 
 | Language | Recording |
 |---|---|
-| English | [▶ Listen to English Demo](demo/english-demo.mp4) |
-| Hindi | [▶ Listen to Hindi Demo](demo/hindi-demo.mp4) |
+[▶ Listen to English Demo](CallKaro-HireRight/demo/english-demo.mp4)
+[▶ Listen to Hindi Demo](CallKaro-HireRight/demo/hindi-demo.mp4)
 
 These are real test-call recordings, not scripted sample conversations.
 
